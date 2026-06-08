@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INHLANZEKO WASTE COLLECTION AND TRANSPORT</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/inhlanzeko-logo.jpg" alt="INHLANZEKO logo">
+      <div>
+        <strong>INHLANZEKO</strong>
+        <span>Waste Collection and Transport</span>
+      </div>
+    </div>
+    <button id="menuToggle" class="menu-toggle" type="button">Menu</button>
+    <nav id="mainMenu" class="main-menu">
+      <a class="active" href="#services">Services</a>
+      <a href="#booking">Book</a>
+      <a href="#account">Login</a>
+      <a href="#manager" data-manager-link hidden>Admin</a>
+      <a href="#client" data-client-link hidden>Supervisor</a>
+      <a href="#support">Support</a>
+    </nav>
+    <div class="session-card">
+      <span>Signed in as</span>
+      <strong id="sessionName">Guest</strong>
+      <small id="sessionRole">Public access</small>
+      <button id="logoutButton" type="button" hidden>Logout</button>
+    </div>
+    <button id="callButton" class="call-button" type="button">Call Office</button>
+    <button id="whatsappButton" class="whatsapp-button" type="button">WhatsApp</button>
+  </header>
+
+  <main>
+    <section id="services" class="service-shell">
+      <aside class="filters">
+        <h1>INHLANZEKO operations</h1>
+        <label class="search-box">
+          Search services
+          <input id="serviceSearch" type="search" placeholder="Store, waste, cleaning">
+        </label>
+        <div class="filter-group">
+          <strong>Categories</strong>
+          <button class="active" type="button" data-category="all">All</button>
+          <button type="button" data-category="store">Store Cleaning</button>
+          <button type="button" data-category="waste">Waste Collection</button>
+          <button type="button" data-category="deep">Deep Clean</button>
+          <button type="button" data-category="admin">Admin Tools</button>
+        </div>
+        <a class="side-cta" href="#account">Login to manage</a>
+      </aside>
+
+      <div class="service-content">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">INHLANZEKO WASTE COLLECTION AND TRANSPORT</p>
+            <h2>Cleaning records, staff files, stock, clocking and invoices in one system.</h2>
+            <p>Built for admin and supervisors managing private store cleaning records.</p>
+          </div>
+          <button id="quickQuoteButton" type="button">Create Booking</button>
+        </div>
+
+        <div class="photo-strip" aria-label="Cleaning company highlights">
+          <div class="photo-tile work-photo"></div>
+          <div class="photo-tile logo-photo"></div>
+          <div class="photo-tile field-photo"></div>
+        </div>
+
+        <div id="serviceGrid" class="service-grid">
+          <article class="service-card" data-category="store" data-title="Private store cleaning">
+            <div class="service-image store-image"></div>
+            <span>Store</span>
+            <h3>Store Cleaning Records</h3>
+            <p>Daily cleaning reports and photo proof for private client sites.</p>
+            <strong>Photo records enabled</strong>
+            <button type="button" data-plan="Store Cleaning">Select</button>
+          </article>
+          <article class="service-card" data-category="store" data-title="Supervisor cleaning photos">
+            <div class="service-image contract-image"></div>
+            <span>Store</span>
+            <h3>Supervisor Photo Log</h3>
+            <p>Supervisor-accessible upload log for cleaning work.</p>
+            <strong>Photo records enabled</strong>
+            <button type="button" data-plan="Store Cleaning">Select</button>
+          </article>
+          <article class="service-card" data-category="store" data-title="Dated cleaning records">
+            <div class="service-image admin-image"></div>
+            <span>Store</span>
+            <h3>Dated Site Records</h3>
+            <p>Capture dated site photos and notes for cleaning work.</p>
+            <strong>Photo records enabled</strong>
+            <button type="button" data-plan="Store Cleaning">Select</button>
+          </article>
+          <article class="service-card" data-category="store" data-title="Branch cleaning archive">
+            <div class="service-image archive-image"></div>
+            <span>Store</span>
+            <h3>Branch Archive</h3>
+            <p>Keep store photo evidence organized by upload date.</p>
+            <strong>Photo records enabled</strong>
+            <button type="button" data-plan="Store Cleaning">Select</button>
+          </article>
+          <article class="service-card" data-category="waste" data-title="Waste collection transport">
+            <div class="service-image waste-image"></div>
+            <span>Waste</span>
+            <h3>Waste Collection</h3>
+            <p>Collection, loading, transport and client waste removal services.</p>
+            <strong>Quote required</strong>
+            <button type="button" data-plan="Waste Collection and Transport">Request</button>
+          </article>
+          <article class="service-card" data-category="admin" data-title="Staff inventory clocking invoice">
+            <div class="service-image admin-image"></div>
+            <span>Admin</span>
+            <h3>Operations Admin</h3>
+            <p>Staff documents, attendance, inventory and invoice creation.</p>
+            <strong>Admin login required</strong>
+            <button type="button" data-plan="Operations Admin">Select</button>
+          </article>
+        </div>
+        <p id="serviceEmpty" class="empty-state hidden">No services found. Try a different search.</p>
+      </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+      <div class="section-heading">
+        <p class="eyebrow">Booking request</p>
+        <h2>Capture a service request.</h2>
+      </div>
+      <form id="bookingForm" class="booking-form">
+        <label>Client name<input name="clientName" type="text" required></label>
+        <label>Phone number<input name="phone" type="tel" required></label>
+        <label>Service address<input name="address" type="text" required></label>
+        <label>Preferred date<input name="serviceDate" type="date" required></label>
+        <label>Service
+          <select id="planSelect" name="plan">
+            <option>Store Cleaning</option>
+            <option>Waste Collection and Transport</option>
+            <option>Deep Cleaning</option>
+          </select>
+        </label>
+        <label>Frequency
+          <select name="frequency">
+            <option>Once-off</option>
+            <option>Daily</option>
+            <option>Weekly</option>
+            <option>Monthly</option>
+          </select>
+        </label>
+        <label class="full">Notes<textarea name="notes" rows="4" placeholder="Site, access instructions, waste type, cleaning notes"></textarea></label>
+        <button type="submit">Save Booking Request</button>
+        <p id="formStatus" class="form-status"></p>
+      </form>
+    </section>
+
+    <section id="account" class="account-section">
+      <div>
+        <p class="eyebrow">Secure access</p>
+        <h2>Admin and supervisors can log in.</h2>
+        <p>Demo admin: <strong>admin/admin123</strong>. Demo supervisor: <strong>supervisor/super123</strong>.</p>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-tabs">
+          <button class="active" type="button" data-auth-tab="login">Login</button>
+          <button type="button" data-auth-tab="register">Register</button>
+        </div>
+        <form id="loginForm" class="auth-form">
+          <label>Username<input name="username" type="text" required></label>
+          <label>Password<input name="password" type="password" required></label>
+          <button type="submit">Login</button>
+        </form>
+        <form id="registerForm" class="auth-form hidden">
+          <label>Username<input name="username" type="text" required></label>
+          <label>Password<input name="password" type="password" minlength="6" required></label>
+          <label>Account type
+            <select name="role">
+              <option value="supervisor">Supervisor</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <button type="submit">Create Account</button>
+        </form>
+        <p id="authStatus" class="form-status"></p>
+      </div>
+    </section>
+
+    <section id="manager" class="manager-panel hidden">
+      <div class="section-heading">
+        <p class="eyebrow">Admin workspace</p>
+        <h2>INHLANZEKO operations dashboard.</h2>
+      </div>
+      <div class="stats-grid">
+        <article><span>Bookings</span><strong id="bookingCount">0</strong><small>requests saved</small></article>
+        <article><span>Staff</span><strong id="staffCount">0</strong><small>records saved</small></article>
+        <article><span>Store Photos</span><strong id="photoCount">0</strong><small>dated uploads</small></article>
+        <article><span>Invoices</span><strong id="invoiceTotal">R 0</strong><small>total billed</small></article>
+      </div>
+
+      <div class="workspace-grid">
+        <article class="workspace-panel wide-panel">
+          <h3>Booking Requests</h3>
+          <div id="managerBookings" class="record-list"></div>
+        </article>
+
+        <article class="workspace-panel">
+          <h3>Staff Records</h3>
+          <form id="staffForm" class="mini-form">
+            <label>Full name<input name="fullName" type="text" required></label>
+            <label>ID number<input name="idNumber" type="text" required></label>
+            <label>Position<input name="position" type="text" placeholder="Cleaner, driver, supervisor" required></label>
+            <label>Store
+              <select name="store" data-store-select></select>
+            </label>
+            <label>ID document upload<input name="idFile" type="file" accept=".pdf,.jpg,.jpeg,.png"></label>
+            <label>CV upload<input name="cvFile" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"></label>
+            <button type="submit">Save Staff Record</button>
+          </form>
+          <p id="staffStatus" class="form-status"></p>
+          <div id="staffList" class="record-list"></div>
+        </article>
+
+        <article class="workspace-panel">
+          <h3>Store Cleaning Photos</h3>
+          <form id="photoForm" class="mini-form">
+            <label>Store
+              <select name="store" data-store-select></select>
+            </label>
+            <label>Cleaning date<input name="photoDate" type="date" required></label>
+            <label>Upload photo<input name="photoFile" type="file" accept="image/*" required></label>
+            <label>Notes<textarea name="notes" rows="3"></textarea></label>
+            <button type="submit">Upload Store Photo</button>
+          </form>
+          <p id="photoStatus" class="form-status"></p>
+          <div id="storePhotoList" class="photo-list"></div>
+        </article>
+
+        <article class="workspace-panel">
+          <h3>Clocking</h3>
+          <form id="clockForm" class="mini-form">
+            <label>Staff member<select id="clockStaff" name="staffId" required></select></label>
+            <label>Date<input name="workDate" type="date" required></label>
+            <label>Arrival time<input name="arrival" type="time" required></label>
+            <label>Lunch time<input name="lunch" type="time"></label>
+            <label>Knockoff time<input name="knockoff" type="time"></label>
+            <button type="submit">Save Clocking Record</button>
+          </form>
+          <p id="clockStatus" class="form-status"></p>
+          <div id="clockList" class="record-list"></div>
+        </article>
+
+        <article class="workspace-panel">
+          <h3>Inventory</h3>
+          <form id="inventoryForm" class="mini-form">
+            <label>Item<input name="item" type="text" placeholder="Detergent, gloves, bags" required></label>
+            <label>Quantity<input name="quantity" type="number" min="0" required></label>
+            <label>Unit<select name="unit"><option>Units</option><option>Litres</option><option>Boxes</option><option>Rolls</option><option>Pairs</option></select></label>
+            <label>Store<select name="store" data-store-select data-include-main-stock="true"></select></label>
+            <button type="submit">Save Inventory Item</button>
+          </form>
+          <p id="inventoryStatus" class="form-status"></p>
+          <div id="inventoryList" class="record-list"></div>
+        </article>
+
+        <article class="workspace-panel wide-panel">
+          <h3>Invoice Creator</h3>
+          <form id="invoiceForm" class="booking-form compact-form">
+            <label>Invoice to<input name="client" type="text" required></label>
+            <label>Invoice date<input name="invoiceDate" type="date" required></label>
+            <label>Description<input name="description" type="text" required></label>
+            <label>Quantity<input name="quantity" type="number" min="1" value="1" required></label>
+            <label>Rate (R)<input name="rate" type="number" min="0" step="0.01" required></label>
+            <label>Status<select name="status"><option>Unpaid</option><option>Paid</option><option>Part paid</option></select></label>
+            <button type="submit">Create Invoice</button>
+          </form>
+          <p id="invoiceStatus" class="form-status"></p>
+          <div id="invoiceList" class="record-list"></div>
+        </article>
+
+        <article class="workspace-panel wide-panel">
+          <h3>Accounting</h3>
+          <div class="stats-grid accounting-summary">
+            <article><span>Income</span><strong id="incomeTotal">R 0</strong><small>invoices and payments</small></article>
+            <article><span>Expenses</span><strong id="expenseTotal">R 0</strong><small>money out</small></article>
+            <article><span>Profit</span><strong id="profitTotal">R 0</strong><small>income less expenses</small></article>
+            <article><span>Balance Due</span><strong id="balanceDue">R 0</strong><small>unpaid invoices</small></article>
+          </div>
+          <div class="accounting-grid">
+            <form id="expenseForm" class="mini-form">
+              <h4>Capture Expense</h4>
+              <label>Date<input name="expenseDate" type="date" required></label>
+              <label>Supplier<input name="supplier" type="text" required></label>
+              <label>Category<input name="category" type="text" placeholder="Fuel, wages, materials" required></label>
+              <label>Amount (R)<input name="amount" type="number" min="0" step="0.01" required></label>
+              <label>Notes<textarea name="notes" rows="3"></textarea></label>
+              <button type="submit">Save Expense</button>
+            </form>
+            <form id="paymentForm" class="mini-form">
+              <h4>Record Payment</h4>
+              <label>Date<input name="paymentDate" type="date" required></label>
+              <label>Received from<input name="payer" type="text" required></label>
+              <label>Reference<input name="reference" type="text" placeholder="Invoice number or EFT ref"></label>
+              <label>Amount (R)<input name="amount" type="number" min="0" step="0.01" required></label>
+              <label>Method<select name="method"><option>Cash</option><option>EFT</option><option>Card</option><option>Other</option></select></label>
+              <button type="submit">Save Payment</button>
+            </form>
+          </div>
+          <p id="accountingStatus" class="form-status"></p>
+          <div class="action-grid document-actions">
+            <button type="button" data-pdf="invoices">Download Invoices PDF</button>
+            <button type="button" data-pdf="accounting">Download Accounting PDF</button>
+            <button type="button" data-pdf="staff">Download Staff PDF</button>
+            <button type="button" data-pdf="clocking">Download Clocking PDF</button>
+            <button type="button" data-pdf="inventory">Download Inventory PDF</button>
+            <button type="button" data-pdf="photos">Download Store Photos PDF</button>
+          </div>
+          <div class="workspace-grid nested-workspace">
+            <div>
+              <h4>Expenses</h4>
+              <div id="expenseList" class="record-list"></div>
+            </div>
+            <div>
+              <h4>Payments</h4>
+              <div id="paymentList" class="record-list"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="client" class="client-panel hidden">
+      <div class="section-heading">
+        <p class="eyebrow">Supervisor portal</p>
+        <h2>View bookings and store cleaning photos.</h2>
+      </div>
+      <div id="clientBookings" class="record-list"></div>
+      <div class="support-box">
+        <h3>Store Photo Records</h3>
+        <div id="supervisorPhotoList" class="photo-list"></div>
+      </div>
+      <div class="support-box">
+        <h3>Message the coordinator</h3>
+        <textarea id="clientMessage" rows="3" placeholder="Ask about arrival time, products, invoice or rescheduling"></textarea>
+        <button id="sendMessageButton" type="button">Send Message</button>
+        <p id="messageStatus" class="form-status"></p>
+      </div>
+    </section>
+
+    <section id="support" class="support-section">
+      <div class="section-heading">
+        <p class="eyebrow">Daily support</p>
+        <h2>Built for cleaning and waste collection operations.</h2>
+      </div>
+      <div class="support-grid">
+        <article><strong>Staff files</strong><p>Store ID numbers, positions, ID document uploads and CV files.</p></article>
+        <article><strong>Store proof</strong><p>Admin uploads dated cleaning photos for supervisors to view.</p></article>
+        <article><strong>Clocking</strong><p>Record arrival, lunch and knockoff times for each staff member.</p></article>
+        <article><strong>Invoices</strong><p>Create simple invoices and track totals from the dashboard.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

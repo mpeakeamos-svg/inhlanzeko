@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INHLANZEKO WASTE COLLECTION AND TRANSPORT</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/inhlanzeko-logo.jpg" alt="INHLANZEKO logo">
+      <div>
+        <strong>INHLANZEKO</strong>
+        <span>Waste Collection and Transport</span>
+      </div>
+    </div>
+    <button id="menuToggle" class="menu-toggle" type="button">Menu</button>
+    <nav id="mainMenu" class="main-menu">
+      <a class="active" href="#services">Services</a>
+      <a href="#booking">Book</a>
+      <a href="#account">Login</a>
+      <a href="#support">Contact</a>
+    </nav>
+    <button id="callButton" class="call-button" type="button">24 Hour Call</button>
+    <button id="whatsappButton" class="whatsapp-button" type="button">WhatsApp</button>
+  </header>
+
+  <main>
+    <section id="services" class="service-shell">
+      <aside class="filters">
+        <h1>Cleaning & waste work</h1>
+        <label class="search-box">
+          Search services
+          <input id="serviceSearch" type="search" placeholder="Cleaning or waste">
+        </label>
+        <div class="filter-group">
+          <strong>Categories</strong>
+          <button class="active" type="button" data-category="all">All</button>
+          <button type="button" data-category="cleaning">Cleaning</button>
+          <button type="button" data-category="waste">Waste Collection</button>
+          <button type="button" data-category="contract">Contracts</button>
+        </div>
+        <a class="side-cta" href="#booking">Request service</a>
+      </aside>
+
+      <div class="service-content">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">INHLANZEKO WASTE COLLECTION AND TRANSPORT</p>
+            <h2>Cleaning teams and waste collection when the site needs to be ready.</h2>
+            <p>We handle shop cleaning, contract work, waste removal and transport. Call any time on 0616596897.</p>
+          </div>
+          <button id="quickQuoteButton" type="button">Create Booking</button>
+        </div>
+
+        <div class="photo-strip" aria-label="Cleaning company highlights">
+          <div class="photo-tile work-photo"></div>
+          <div class="photo-tile logo-photo"></div>
+          <div class="photo-tile field-photo"></div>
+        </div>
+
+        <div id="serviceGrid" class="service-grid">
+          <article class="service-card" data-category="cleaning" data-title="Business cleaning">
+            <div class="service-image store-image"></div>
+            <span>Cleaning</span>
+            <h3>Business Cleaning</h3>
+            <p>Daily or once-off cleaning for shops, offices and business premises.</p>
+            <strong>Quote required</strong>
+            <button type="button" data-plan="Business Cleaning">Select</button>
+          </article>
+          <article class="service-card" data-category="contract" data-title="Contract cleaning">
+            <div class="service-image contract-image"></div>
+            <span>Contract</span>
+            <h3>Contract Cleaning</h3>
+            <p>Regular site cleaning with supervisor checks and attendance records.</p>
+            <strong>Monthly plans</strong>
+            <button type="button" data-plan="Contract Cleaning">Select</button>
+          </article>
+          <article class="service-card" data-category="waste" data-title="Waste collection transport">
+            <div class="service-image waste-image"></div>
+            <span>Waste</span>
+            <h3>Waste Collection</h3>
+            <p>Collection, loading and transport for business waste removal.</p>
+            <strong>Quote required</strong>
+            <button type="button" data-plan="Waste Collection and Transport">Request</button>
+          </article>
+        </div>
+        <p id="serviceEmpty" class="empty-state hidden">No services found. Try a different search.</p>
+      </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+      <div class="section-heading">
+        <p class="eyebrow">Request work</p>
+        <h2>Send the job details.</h2>
+      </div>
+      <form id="bookingForm" class="booking-form">
+        <label>Client name<input name="clientName" type="text" required></label>
+        <label>Phone number<input name="phone" type="tel" required></label>
+        <label>Service address<input name="address" type="text" required></label>
+        <label>Preferred date<input name="serviceDate" type="date" required></label>
+        <label>Service
+          <select id="planSelect" name="plan">
+            <option>Business Cleaning</option>
+            <option>Contract Cleaning</option>
+            <option>Waste Collection and Transport</option>
+            <option>Deep Cleaning</option>
+          </select>
+        </label>
+        <label>Frequency
+          <select name="frequency">
+            <option>Once-off</option>
+            <option>Daily</option>
+            <option>Weekly</option>
+            <option>Monthly</option>
+          </select>
+        </label>
+        <label class="full">Notes<textarea name="notes" rows="4" placeholder="Site, access instructions, waste type, cleaning notes"></textarea></label>
+        <button type="submit">Send Request</button>
+        <p id="formStatus" class="form-status"></p>
+      </form>
+    </section>
+
+    <section id="account" class="account-section">
+      <div>
+        <p class="eyebrow">Staff access</p>
+        <h2>Admin and supervisors.</h2>
+        <p>Login opens the operations dashboard in a new browser tab.</p>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-tabs">
+          <button class="active" type="button" data-auth-tab="login">Login</button>
+          <button type="button" data-auth-tab="register">Register</button>
+        </div>
+        <form id="loginForm" class="auth-form">
+          <label>Username<input name="username" type="text" required></label>
+          <label>Password<input name="password" type="password" required></label>
+          <button type="submit">Login</button>
+        </form>
+        <form id="registerForm" class="auth-form hidden">
+          <label>Username<input name="username" type="text" required></label>
+          <label>Password<input name="password" type="password" minlength="6" required></label>
+          <label>Account type
+            <select name="role">
+              <option value="supervisor">Supervisor</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <button type="submit">Create Account</button>
+        </form>
+        <p id="authStatus" class="form-status"></p>
+      </div>
+    </section>
+
+    <section id="support" class="support-section">
+      <div class="contact-strip">
+        <div>
+          <p class="eyebrow">24 hour contact</p>
+          <h2>Call or WhatsApp 0616596897.</h2>
+        </div>
+        <button id="supportCallButton" class="call-button" type="button">Call Now</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="public.js"></script>
+</body>
+</html>

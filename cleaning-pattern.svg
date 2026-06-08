@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="Abstract cleaning service pattern">
+  <rect width="1200" height="600" fill="#163b4d"/>
+  <g opacity="0.18">
+    <circle cx="145" cy="130" r="78" fill="#dff6ec"/>
+    <circle cx="1020" cy="105" r="112" fill="#f4bd4f"/>
+    <circle cx="900" cy="455" r="130" fill="#0f8c8c"/>
+    <circle cx="370" cy="490" r="92" fill="#e77762"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.34">
+    <path d="M130 370h135l22 58h-178z"/>
+    <path d="M154 362l24-92h65l23 92"/>
+    <path d="M210 270v-64"/>
+    <path d="M630 175h120v210h-120z"/>
+    <path d="M650 215h80M650 255h80M650 295h80M650 335h80"/>
+    <path d="M960 285c48-48 118-47 160 0M986 320c30-29 74-29 104 0M1018 354c12-12 30-12 42 0"/>
+  </g>
+  <g fill="#ffffff" opacity="0.2">
+    <rect x="430" y="120" width="18" height="300" rx="9"/>
+    <rect x="405" y="415" width="68" height="38" rx="8"/>
+    <rect x="486" y="110" width="18" height="316" rx="9"/>
+    <rect x="461" y="421" width="68" height="38" rx="8"/>
+  </g>
+</svg>
